@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id               String    @id @default(cuid())
+  name             String
+  email            String    @unique
+  password         String
+  role             String
+  status           String
+  phone            String?
+  profilePicture   String?
+  resetToken       String?
+  resetTokenExpiry DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  isArchived       Boolean   @default(false)
+}
+
+model Event {
+  id            String              @id @default(cuid())
+  name          String
+  date          String
+  time          String
+  location      String
+  attendees     Int                 @default(0)
+  status        String
+  type          String?
+  image         String?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  participants  Participant[]
+  registrations EventRegistration[]
+  isArchived    Boolean             @default(false)
+}
+
+model Participant {
+  id            String              @id @default(cuid())
+  fullName      String
+  email         String              @unique
+  password      String
+  contact       String?
+  institution   String?
+  status        String              @default("PendingApproval")
+  source        String              @default("admin") // 'admin' or 'registered'
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  isArchived    Boolean             @default(false)
+  registrations EventRegistration[]
+  notifications Notification[]
+  Event         Event?              @relation(fields: [eventId], references: [id])
+  eventId       String?
+}
+
+model EventRegistration {
+  id            String      @id @default(cuid())
+  participantId String
+  eventId       String
+  status        String      @default("PendingApproval")
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  participant   Participant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  event         Event       @relation(fields: [eventId], references: [id])
+
+  @@unique([participantId, eventId])
+}
+
+model Notification {
+  id          String      @id @default(cuid())
+  userId      String
+  title       String
+  message     String
+  isRead      Boolean     @default(false)
+  createdAt   DateTime    @default(now())
+  participant Participant @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model FinancialRecord {
+  id         String   @id @default(cuid())
+  category   String
+  amount     Float
+  date       DateTime @default(now())
+  isArchived Boolean  @default(false)
+}
+
+// Unified archive table for all entity types
+model Archive {
+  id         String   @id @default(cuid())
+  type       String // 'event', 'user', 'participant', etc
+  name       String
+  email      String? // for users/participants
+  details    Json? // all original entity data
+  archivedAt DateTime @default(now())
+  archivedBy String
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  recipient String
+  subject   String
+  body      String
+  type      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  action       String
+  entity       String
+  entityId     String?
+  details      String?
+  user         String
+  timestamp    DateTime @default(now())
+  success      Boolean  @default(true)
+  errorMessage String?
+  ipAddress    String?
+  userAgent    String?
+  changes      Json?
+
+  @@index([entityId, entity])
+}
+
+model Setting {
+  id          String  @id @default(cuid())
+  systemTitle String?
+  systemEmail String?
+  systemPhone String?
+  timezone    String?
+  language    String?
+  logoUrl     String?
+  faviconUrl  String?
+  iconSize    Int?
+  theme       String?
+}

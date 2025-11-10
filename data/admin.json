@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "admin231@eventmis.com",
+      "role": "admin",
+      "name": "Admin User",
+      "createdAt": "2025-01-01T00:00:00Z"
+    }
+  ]
+}

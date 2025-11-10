@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Sample Event",
+    "date": "2025-10-01",
+    "time": "10:00",
+    "location": "Main Hall",
+    "attendees": 100,
+    "status": "completed",
+    "type": "conference",
+    "createdAt": "2025-10-01T08:00:00Z",
+    "updatedAt": "2025-10-01T08:00:00Z",
+    "archivedAt": "2025-10-25T14:02:06.312Z",
+    "archivedBy": "admin@eventmis.com"
+  },
+  {
+    "id": 2,
+    "name": "Old Workshop",
+    "date": "2025-09-30",
+    "time": "15:00",
+    "location": "Room 101",
+    "attendees": 25,
+    "status": "completed",
+    "type": "workshop",
+    "createdAt": "2025-09-30T13:00:00Z",
+    "updatedAt": "2025-09-30T13:00:00Z",
+    "archivedAt": "2025-10-20T10:15:00Z",
+    "archivedBy": "admin@eventmis.com"
+  }
+]
