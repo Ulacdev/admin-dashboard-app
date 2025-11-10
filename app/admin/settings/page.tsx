@@ -261,25 +261,34 @@ export default function SettingsPage() {
 
 
   return (
-    <div className="space-y-6 p-4 md:p-0">
-      <Breadcrumb />
-      <div>
-        <h1 className="text-2xl md:text-3xl font-bold">System Settings</h1>
-        <p className="text-muted-foreground mt-2 text-sm md:text-base">Configure system preferences and backup</p>
-        {message && (
-          <div className="mt-3 inline-block rounded-md bg-green-600 text-white px-3 py-1 text-sm">{message}</div>
-        )}
+    <div className="space-y-8 p-4 md:p-0">
+      {/* Comic Book Header */}
+      <div className="text-center relative">
+        <div className="bg-white border-6 border-black rounded-3xl p-6 shadow-2xl transform rotate-1 inline-block">
+          <div className="transform -rotate-1 text-center">
+            <div className="text-4xl mb-4 animate-bounce">⚙️</div>
+            <h1 className="text-3xl font-black text-black mb-2">SYSTEM SETTINGS!</h1>
+            <p className="text-lg font-bold text-gray-700">CONFIGURE SYSTEM PREFERENCES AND BACKUP!</p>
+          </div>
+        </div>
+        {/* Speech bubble tail */}
+        <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-8 border-r-8 border-t-8 border-transparent border-t-white"></div>
+        <div className="absolute -bottom-3 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-6 border-r-6 border-t-6 border-transparent border-t-black"></div>
       </div>
+      {message && (
+        <div className="bg-green-100 border-4 border-black rounded-2xl p-4 font-black text-center transform rotate-1 text-green-800">
+          ✅ {message.toUpperCase()}! ✅
+        </div>
+      )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Settings size={20} />
-            System Configuration
-          </CardTitle>
-          <CardDescription>Update system-wide settings</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
+      <div className="bg-purple-100 border-6 border-black rounded-3xl p-6 shadow-2xl transform rotate-1 hover:rotate-0 transition-transform duration-300">
+        <div className="transform -rotate-1">
+          <div className="text-center mb-6">
+            <div className="text-3xl mb-2">🔧</div>
+            <h3 className="text-2xl font-black text-black">SYSTEM CONFIGURATION!</h3>
+            <p className="text-lg font-bold text-gray-700">Update system-wide settings</p>
+          </div>
+          <div className="bg-white border-4 border-black rounded-2xl p-6 space-y-6">
           <div className="space-y-2">
             <label className="text-sm font-medium">System Title</label>
             <Input
@@ -376,8 +385,9 @@ export default function SettingsPage() {
               Backup Database
             </Button>
           </div>
-        </CardContent>
-      </Card>
+          </div>
+        </div>
+      </div>
 
       <ConfirmationDialog
         isOpen={isSaveDialogOpen}

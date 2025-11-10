@@ -86,23 +86,29 @@ export default function ArchivePage() {
   }
 
   return (
-    <div className="space-y-6 p-4 md:p-0">
-      <Breadcrumb />
-      <div>
-        <h1 className="text-2xl md:text-3xl font-bold">Archive Management</h1>
-        <p className="text-muted-foreground mt-2 text-sm md:text-base">
-          Manage archived items and restore them if needed
-        </p>
+    <div className="space-y-8 p-4 md:p-0">
+      {/* Comic Book Header */}
+      <div className="text-center relative">
+        <div className="bg-white border-6 border-black rounded-3xl p-6 shadow-2xl transform rotate-1 inline-block">
+          <div className="transform -rotate-1 text-center">
+            <div className="text-4xl mb-4 animate-bounce">📦</div>
+            <h1 className="text-3xl font-black text-black mb-2">ARCHIVE MANAGEMENT!</h1>
+            <p className="text-lg font-bold text-gray-700">MANAGE ARCHIVED ITEMS AND RESTORE THEM IF NEEDED!</p>
+          </div>
+        </div>
+        {/* Speech bubble tail */}
+        <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-8 border-r-8 border-t-8 border-transparent border-t-white"></div>
+        <div className="absolute -bottom-3 left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-6 border-r-6 border-t-6 border-transparent border-t-black"></div>
       </div>
-      {error && <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">{error}</div>}
-      <Card>
-        <CardHeader>
-          <CardTitle>Archive</CardTitle>
-          <CardDescription>
-            {archiveItems.length} archived item{archiveItems.length !== 1 ? "s" : ""}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+      {error && <div className="bg-red-50 border-4 border-black text-red-700 px-6 py-4 rounded-2xl font-black text-center transform rotate-1">⚠️ {error.toUpperCase()} ⚠️</div>}
+      <div className="bg-gray-100 border-6 border-black rounded-3xl p-6 shadow-2xl transform rotate-1 hover:rotate-0 transition-transform duration-300">
+        <div className="transform -rotate-1">
+          <div className="text-center mb-6">
+            <div className="text-3xl mb-2">📚</div>
+            <h3 className="text-2xl font-black text-black">ARCHIVE!</h3>
+            <p className="text-lg font-bold text-gray-700">{archiveItems.length} archived item{archiveItems.length !== 1 ? "s" : ""}</p>
+          </div>
+          <div className="bg-white border-4 border-black rounded-2xl p-4">
           {loading ? (
             <div className="text-center py-8">Loading archived items...</div>
           ) : archiveItems.length === 0 ? (
@@ -203,8 +209,9 @@ export default function ArchivePage() {
               </table>
             </div>
           )}
-        </CardContent>
-      </Card>
+          </div>
+        </div>
+      </div>
       <DeletePermanentlyDialog
         isOpen={isDeleteOpen}
         onClose={() => {
